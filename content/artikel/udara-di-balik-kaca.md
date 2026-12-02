@@ -1,21 +1,20 @@
 ---
-title: Udara di balik kaca
-description: Mengikuti jalur udara dari pintu sampai bukaan atap membantu menjelaskan perbedaan antarbedengan.
-date: 2026-05-12
+title: Kunjungan Prof. Aziz dari Tohoku University
+description: >-
+  iving Lab mendapat kunjungan dari Prof. Aziz, profesor asal Indonesia yang
+  saat ini menjabat sebagai Distinguished Professor di Graduate School of
+  Environmental Studies, Tohoku University, Jepang.
 penulis: Redaksi Living Lab
-topik: [Iklim mikro]
-sampul: /media/ventilasi.webp
-alt_sampul: Roda gigi dan batang penggerak untuk membuka jendela atap rumah kaca.
+date: 2026-08-12
+topik:
+  - Kunjungan
+sampul: /media/3.jpeg
 draft: false
 ---
-Saat memasuki rumah kaca, bagian dekat pintu sering terasa berbeda dari sudut paling jauh. Untuk memahami perbedaannya, gambar denah sederhana: tandai pintu, jendela samping, bukaan atap, dan posisi bedengan.
-
-## Ikuti arah bukaan
-
-Catat bukaan mana yang sedang terbuka ketika melakukan pengamatan. Sehelai pita ringan pada penyangga bisa menunjukkan gerakan udara setempat. Perhatikan beberapa titik; gerakan di dekat pintu belum tentu mewakili keadaan di tengah tajuk.
-
-## Bandingkan titik yang sama
-
-Jika memakai termometer, ukur pada ketinggian yang sama dan lindungi sensor dari sinar matahari langsung. Tulis waktu pengukuran, keadaan langit, dan posisi jendela. Ulangi di titik yang sama ketika cuaca berubah.
-
-Simpan denah di samping tabel suhu. Dengan begitu, istilah “dekat atap” atau “ujung bedengan” tetap dapat dipahami pembaca yang baru pertama kali datang.
+Living Lab mendapat kunjungan dari Prof. Aziz, profesor asal Indonesia yang saat ini menjabat sebagai Distinguished Professor di Graduate School of Environmental Studies, Tohoku University, Jepang. Di Tohoku University, beliau juga memimpin DeEPS Lab (Decarbonized Energy and Process Systems Engineering).  
+  
+Suatu kehormatan bagi kami mendapat kesempatan untuk memperkenalkan Living Lab dan berbagi mengenai berbagai kegiatan yang kami lakukan.  
+  
+Terima kasih banyak, Prof. Aziz, atas waktu dan kunjungannya ke Living Lab hari ini. 🤩🙏🏻  
+  
+[#LivingLab](https://www.instagram.com/explore/tags/livinglab/) [#FTKUndikshaxDagoEngineering](https://www.instagram.com/explore/tags/ftkundikshaxdagoengineering/)
