@@ -9,7 +9,18 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ $id.judul }}</title>
   <link rel="canonical" href="{{ .Permalink }}">
-  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  {{ with $id.logo }}
+    {{ $logo := resources.Get (strings.TrimPrefix "/" .) }}
+    {{ $icon := $logo.Fit "64x64 png" }}
+    {{ $spaceX := sub 64 $icon.Width }}
+    {{ $spaceY := sub 64 $icon.Height }}
+    {{ $left := div $spaceX 2 }}
+    {{ $top := div $spaceY 2 }}
+    {{ $icon = $icon.Filter (images.Padding $top (sub $spaceX $left) (sub $spaceY $top) $left "#00000000") }}
+    <link rel="icon" href="{{ $icon.RelPermalink }}" type="image/png" sizes="64x64">
+  {{ else }}
+    <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  {{ end }}
   {{ with resources.Get "css/jurnal.css" | resources.ExecuteAsTemplate "css/jurnal.css" . | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{ end }}
