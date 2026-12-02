@@ -1,12 +1,15 @@
 ---
-title: selada
-description: aa
-penulis: aa
-date: 2026-12-02
+title: Presentasi Target Produk Living Lab Bersama Pihak Dago Engineering
+description: >-
+  Anggota Living Lab melaksanakan pertemuan presentasi terkait target produk
+  magang.
+penulis: Living Lab Team
+date: 2026-08-03
 topik:
-  - daun selada
-sampul: /media/whatsapp-image-2026-12-02-at-22-03-07-2.jpeg
-alt_sampul: aaa
+  - Meeting
+sampul: /media/1.jpeg
 draft: false
 ---
-aaaaa
+Tim Living Lab melaksanakan Presentasi Target Produk bersama pihak Dago Engineering yang diselenggarakan secara hybrid, bertempat di Dago Creative Hub dan melalui Zoom Meeting.  
+  
+Terima kasih kepada Dago Engineering atas waktu, masukan, dan kesempatan berdiskusi. Semoga kolaborasi ini membawa langkah-langkah baik kedepannya.
