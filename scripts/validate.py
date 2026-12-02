@@ -18,7 +18,7 @@ def validate_upload(path):
     with Image.open(path) as image:
         if image.format != FORMATS[path.suffix.lower()]:
             raise ValueError("isi gambar tidak cocok dengan ekstensi")
-        if image.width * image.height > 24_000_000 or image.is_animated:
+        if image.width * image.height > 24_000_000 or getattr(image, "is_animated", False):
             raise ValueError("gunakan gambar diam, maksimal 24 megapiksel")
         image.verify()
     with Image.open(path) as image:
