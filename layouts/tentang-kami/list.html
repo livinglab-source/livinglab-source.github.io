@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <article class="reading frame">
+    <div class="reading-head"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></div>
+    <div class="about-layout">
+      {{ with .Params.sampul }}
+        <div class="about-photo">{{ partial "photo.html" (dict "path" . "width" 960 "sizes" "(max-width: 630px) 92vw, 42vw" "alt" ($.Params.alt_sampul | default "") "priority" true) }}</div>
+      {{ end }}
+      <div class="prose">{{ .Content }}</div>
+    </div>
+  </article>
+{{ end }}

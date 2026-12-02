@@ -1,0 +1,5 @@
+{{ $published := slice }}
+{{ range site.Data.proyek }}
+  {{ if eq .draft false }}{{ $published = $published | append . }}{{ end }}
+{{ end }}
+{{ return (sort $published "nama") }}

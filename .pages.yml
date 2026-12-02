@@ -1,0 +1,81 @@
+media:
+  input: assets/media
+  output: /media
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: artikel
+    label: Kabar Terbaru
+    type: collection
+    path: content/artikel
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    subfolders: false
+    exclude: [_index.md]
+    operations: { rename: false }
+    view:
+      fields: [title, date, draft]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Judul, type: string, required: true }
+      - { name: description, label: Ringkasan, type: text, required: true }
+      - { name: penulis, label: Penulis, type: string, required: true }
+      - { name: date, label: Tanggal terbit, type: date, required: true }
+      - { name: topik, label: Topik, type: string, list: true, required: true }
+      - { name: sampul, label: Foto sampul (maks. 2 MB), type: image }
+      - { name: alt_sampul, label: Deskripsi foto, type: string }
+      - { name: body, label: Isi kabar, type: rich-text, required: true }
+      - { name: draft, label: Simpan sebagai draf, type: boolean, default: true, description: Matikan ketika kabar siap diterbitkan. }
+  - name: proyek
+    label: Proyek
+    type: collection
+    path: data/proyek
+    format: yaml
+    filename: '{primary}.yaml'
+    subfolders: false
+    view:
+      fields: [nama, tujuan, draft]
+      primary: nama
+    fields:
+      - { name: nama, label: Nama proyek, type: string, required: true }
+      - { name: ringkasan, label: Ringkasan, type: text, required: true }
+      - { name: tujuan, label: Tautan proyek, type: string, required: true, description: Alamat lengkap yang diawali https:// }
+      - { name: draft, label: Simpan sebagai draf, type: boolean, default: true }
+  - name: tentang
+    label: Tentang Kami
+    type: file
+    path: content/tentang-kami/_index.md
+    operations: { delete: false }
+    fields:
+      - { name: title, label: Judul halaman, type: string, required: true }
+      - { name: description, label: Pengantar, type: text, required: true }
+      - { name: sampul, label: Foto (opsional), type: image }
+      - { name: alt_sampul, label: Deskripsi foto, type: string }
+      - { name: body, label: Isi halaman, type: rich-text, required: true }
+  - name: identitas
+    label: Identitas situs
+    type: file
+    path: data/identitas.yaml
+    operations: { delete: false }
+    fields:
+      - { name: nama, label: Nama pengelola, type: string, required: true }
+      - { name: judul, label: Nama jurnal, type: string, required: true }
+      - { name: deskripsi, label: Pengantar jurnal, type: text, required: true }
+      - { name: logo, label: Logo (maks. 2 MB), type: image }
+      - { name: latar, label: Foto utama beranda (maks. 2 MB), type: image }
+      - { name: alt_latar, label: Deskripsi foto utama, type: string }
+  - name: foto
+    label: Metadata foto
+    type: file
+    path: data/foto.yaml
+    list: true
+    operations: { delete: false }
+    fields:
+      - { name: gambar, label: Berkas foto, type: image, required: true }
+      - { name: judul, label: Judul foto, type: string, required: true }
+      - { name: pembuat, label: Fotografer, type: string, required: true }
+      - { name: sumber, label: Alamat sumber, type: string }
+      - { name: lisensi, label: Lisensi, type: string }
+      - { name: url_lisensi, label: Alamat lisensi, type: string }

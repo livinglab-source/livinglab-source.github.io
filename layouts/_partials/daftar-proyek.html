@@ -1,0 +1,8 @@
+<ul class="project-list">
+  {{ range . }}
+    <li>
+      <div><h3>{{ .nama }}</h3><p>{{ .ringkasan }}</p></div>
+      <a class="text-link" href="{{ .tujuan }}" aria-label="Buka proyek: {{ .nama }}">Buka proyek <span aria-hidden="true">↗</span></a>
+    </li>
+  {{ end }}
+</ul>

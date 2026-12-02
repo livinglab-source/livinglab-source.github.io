@@ -1,0 +1,4 @@
+<article class="entry"><a href="{{ .RelPermalink }}">
+  <div class="entry-body"><h3>{{ .Title }}</h3>{{ partial "meta.html" . }}<p>{{ .Description }}</p></div>
+  {{ with .Params.sampul }}<div class="entry-photo">{{ partial "photo.html" (dict "path" . "width" 400 "sizes" "(max-width: 630px) 21vw, 180px" "alt" "") }}</div>{{ end }}
+</a></article>

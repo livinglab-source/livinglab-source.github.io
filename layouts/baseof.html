@@ -1,0 +1,41 @@
+{{ $id := site.Data.identitas }}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="{{ .Description | default $id.deskripsi }}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ $id.judul }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  {{ with resources.Get "css/jurnal.css" | resources.ExecuteAsTemplate "css/jurnal.css" . | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+</head>
+<body>
+  <a class="skip" href="#utama">Langsung ke isi</a>
+  <header class="mast frame">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">
+      {{ with $id.logo }}{{ partial "photo.html" (dict "path" . "width" 96 "alt" "" "class" "brand-logo") }}{{ else }}{{ partial "mark.html" }}{{ end }}
+      <span>{{ $id.nama }}</span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <a href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>Beranda</a>
+      {{ range slice "/artikel" "/proyek" "/tentang-kami" }}
+        {{ with site.GetPage . }}
+          <a href="{{ .RelPermalink }}" {{ if eq $ . }}aria-current="page"{{ else if or (.IsAncestor $) (and (eq .Section "artikel") (eq $.Section "topik")) }}aria-current="location"{{ end }}>{{ .LinkTitle }}</a>
+        {{ end }}
+      {{ end }}
+    </nav>
+  </header>
+  <main id="utama">{{ block "main" . }}{{ end }}</main>
+  <footer class="colophon"><div class="frame">
+    <div class="foot-row">
+      <div><span class="foot-name">Living Lab Undiskha</span><p>FTK Undiksha X Dago Enginering</p></div>
+      <div class="foot-links"><a href="{{ "artikel/" | relURL }}">Arsip kabar</a><a href="{{ "proyek/" | relURL }}">Proyek</a><a href="{{ "tentang-kami/" | relURL }}">Tentang Kami</a></div>
+    </div>
+  </div></footer>
+</body>
+</html>

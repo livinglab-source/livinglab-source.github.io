@@ -1,0 +1,21 @@
+{{ define "main" }}
+  <article class="reading frame">
+    <div class="reading-head"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></div>
+    {{ with .Params.sampul }}<div class="reading-photo">{{ partial "photo.html" (dict "path" . "width" 1440 "sizes" "(max-width: 1240px) 94vw, 1240px" "alt" ($.Params.alt_sampul | default "") "priority" true) }}</div>{{ end }}
+    <div class="reading-layout">
+      <aside class="byline" aria-label="Informasi kabar"><dl>
+        <dt>Penulis</dt><dd>{{ .Params.penulis }}</dd>
+        <dt>Terbit</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 January 2006" }}</time></dd>
+        {{ with .GetTerms "topik" }}<dt>Topik</dt><dd>{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> {{ end }}</dd>{{ end }}
+      </dl></aside>
+      <div class="prose">{{ .Content }}<a class="text-link" href="{{ "artikel/" | relURL }}">Kembali ke arsip</a></div>
+    </div>
+  </article>
+  {{ $others := where (where site.RegularPages "Section" "artikel") "RelPermalink" "ne" .RelPermalink }}
+  {{ with first 3 $others.ByDate.Reverse }}
+    <section class="read-next"><div class="frame reading-layout">
+      <h2>Baca berikutnya</h2>
+      <div>{{ range . }}{{ partial "entry.html" . }}{{ end }}</div>
+    </div></section>
+  {{ end }}
+{{ end }}

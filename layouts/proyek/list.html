@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <div class="archive frame">
+    <div class="page-title"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></div>
+    {{ with partialCached "proyek-terbit.html" . }}
+      {{ partial "daftar-proyek.html" . }}
+    {{ else }}
+      <div class="project-empty">
+        <p>Belum ada tautan proyek yang diterbitkan.</p>
+        <a class="text-link" href="{{ "artikel/" | relURL }}">Baca kabar terbaru</a>
+      </div>
+    {{ end }}
+  </div>
+{{ end }}

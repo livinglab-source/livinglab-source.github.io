@@ -1,0 +1,21 @@
+{{- /* Re-encode images, preserve aspect ratio, and publish only sizes used in pages. */ -}}
+{{- $path := strings.TrimPrefix "/" .path -}}
+{{- if not (hasPrefix $path "media/") -}}
+  {{- errorf "Foto harus berasal dari pustaka media CMS: %q" .path -}}
+{{- else -}}
+  {{- with resources.Get $path -}}
+    {{- $image := . -}}
+    {{- $width := math.Min $image.Width $.width | int -}}
+    {{- $large := $image.Resize (printf "%dx webp q78" $width) -}}
+    {{- $small := $image.Resize (printf "%dx webp q78" (math.Min $width 480 | int)) -}}
+    <img {{ with $.class }}class="{{ . }}"{{ end }} src="{{ $large.RelPermalink }}"
+      {{ if lt $small.Width $large.Width }}srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w" sizes="{{ $.sizes }}"{{ end }}
+      width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ $.alt }}"
+      {{ with site.Data.foto }}{{ range first 1 (where . "gambar" (printf "/%s" $path)) }}
+        title="{{ .judul }} — {{ .pembuat }}. {{ with .sumber }}Sumber: {{ . }}. {{ end }}{{ with .lisensi }}Lisensi: {{ . }}. {{ end }}{{ with .url_lisensi }}{{ . }}. {{ end }}Versi WebP, dipotong sesuai bingkai."
+      {{ end }}{{ end }}
+      {{ if $.priority }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
+  {{- else -}}
+    {{- errorf "Foto tidak ditemukan: %q" $path -}}
+  {{- end -}}
+{{- end -}}

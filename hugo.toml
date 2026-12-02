@@ -1,0 +1,15 @@
+baseURL = 'http://localhost:1313/'
+languageCode = 'id-ID'
+defaultContentLanguage = 'id'
+title = 'LivingLab FTK'
+timeZone = 'Asia/Jakarta'
+disableKinds = ['RSS']
+
+[taxonomies]
+  topik = 'topik'
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[imaging]
+  quality = 78

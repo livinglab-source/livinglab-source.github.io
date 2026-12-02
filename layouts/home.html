@@ -1,0 +1,48 @@
+{{ define "main" }}
+  {{ $id := site.Data.identitas }}
+  {{ $articles := (where site.RegularPages "Section" "artikel").ByDate.Reverse }}
+  {{ $covers := where $articles "Params.sampul" "like" "^/media/" }}
+  <section class="cover">
+    <div class="frame">
+      <div class="mosaic">
+        <div class="mosaic-main">
+          {{ with $id.latar }}
+            {{ partial "photo.html" (dict "path" . "width" 1440 "sizes" "(max-width: 600px) 67vw, 64vw" "alt" $id.alt_latar "priority" true) }}
+          {{ else }}{{ partial "mark.html" }}{{ end }}
+        </div>
+        <div class="mosaic-detail">{{ range first 1 $covers }}{{ partial "photo.html" (dict "path" .Params.sampul "width" 720 "sizes" "37vw" "alt" (.Params.alt_sampul | default "")) }}{{ end }}</div>
+        <div class="mosaic-leaf">{{ range first 1 (after 1 $covers) }}{{ partial "photo.html" (dict "path" .Params.sampul "width" 420 "sizes" "20vw" "alt" (.Params.alt_sampul | default "")) }}{{ end }}</div>
+        <div class="mosaic-stamp" aria-hidden="true">{{ with $id.logo }}{{ partial "photo.html" (dict "path" . "width" 180 "alt" "" "class" "stamp-logo") }}{{ else }}{{ partial "mark.html" }}{{ end }}</div>
+      </div>
+      <div class="cover-type">
+        <h1>{{ $id.judul }}</h1>
+        <div class="cover-intro">
+          <p>{{ $id.deskripsi }}</p>
+          {{ range first 1 $articles }}<a class="button" href="{{ .RelPermalink }}">Baca kabar terbaru <span aria-hidden="true">→</span></a>{{ else }}<a class="button" href="{{ "artikel/" | relURL }}">Lihat arsip kabar</a>{{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="latest frame" aria-labelledby="terbaru">
+    <div class="section-head"><h2 id="terbaru">Kabar Terbaru</h2><a class="text-link" href="{{ "artikel/" | relURL }}">Lihat arsip</a></div>
+    {{ if $articles }}
+      <div class="latest-layout">
+        {{ range first 1 $articles }}
+          <a class="feature" href="{{ .RelPermalink }}">
+            {{ with .Params.sampul }}<div class="feature-photo">{{ partial "photo.html" (dict "path" . "width" 960 "sizes" "(max-width: 700px) 92vw, 48vw" "alt" "") }}</div>{{ end }}
+            <div class="feature-copy"><h3>{{ .Title }}</h3>{{ partial "meta.html" . }}<p>{{ .Description }}</p></div>
+          </a>
+        {{ end }}
+        <div class="more-list">{{ range first 3 (after 1 $articles) }}{{ partial "entry.html" . }}{{ end }}
+          {{ with site.Taxonomies.topik }}<nav class="browse" aria-label="Baca berdasarkan topik"><strong>Baca per topik</strong><div>{{ range .Alphabetical }}<a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>{{ end }}</div></nav>{{ end }}
+        </div>
+      </div>
+    {{ else }}<p>Belum ada kabar terbit.</p>{{ end }}
+  </section>
+  {{ with partialCached "proyek-terbit.html" . }}
+    <section class="project-band"><div class="frame">
+      <div class="section-head"><h2>Proyek</h2><a class="text-link" href="{{ "proyek/" | relURL }}">Semua proyek</a></div>
+      {{ partial "daftar-proyek.html" (first 3 .) }}
+    </div></section>
+  {{ end }}
+{{ end }}
