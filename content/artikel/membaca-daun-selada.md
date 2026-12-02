@@ -1,23 +1,17 @@
 ---
-title: Membaca daun selada
-description: Warna, tepi, dan susunan daun bisa menjadi awal catatan yang baik, bahkan sebelum mengambil alat ukur.
-date: 2026-05-18
-penulis: Redaksi Living Lab
-topik: [Budidaya]
-sampul: /media/selada.webp
-alt_sampul: Deretan selada dengan tepi daun kemerahan di dalam talang tanam.
+title: Kunjungan Dinas Pertanian
+description: >-
+  Kunjungan dari Dinas Pertanian untuk berdiskusi mengenai budidaya tanaman
+  hidroponik di Living Lab.
+penulis: "Tim Living Lab "
+date: 2026-08-03
+topik:
+  - Kunjungan
+sampul: /media/2.jpeg
 draft: false
 ---
-Untuk mulai mencatat pertumbuhan selada, pilih satu tanaman yang mudah ditemukan kembali. Beri tanda pada talangnya, lalu pandang tajuk dari atas dan samping. Dua sudut ini memperlihatkan hal yang berbeda: seberapa lebar tanaman membuka dan bagaimana daun mudanya tersusun di tengah.
-
-## Mulai dari daun muda
-
-Amati satu daun di pusat tajuk dan satu daun di bagian luar. Tuliskan warna dan bentuk tepinya dengan kata yang konkret. “Tepi luar berwarna merah muda” lebih berguna untuk dibandingkan besok daripada “tanaman tampak bagus”.
-
-Warna saja tidak cukup untuk menyimpulkan penyebab perubahan. Varietas, umur daun, dan cahaya saat memotret dapat membuat tanaman yang sama terlihat berbeda.
-
-## Ulangi sudut pandang
-
-Ambil foto dari sisi talang yang sama pada kunjungan berikutnya. Sertakan label tanaman atau benda pembanding dalam bingkai. Bila cuaca atau waktu pengambilan berbeda, tuliskan di samping foto.
-
-Di akhir minggu, susun foto menurut tanggal. Cari perubahan yang muncul berulang kali, lalu pilih satu hal untuk diamati lebih dekat pada kunjungan selanjutnya.
+Living Lab mendapat kunjungan dari Dinas Pertanian untuk berdiskusi mengenai budidaya. Kami mendapatkan banyak masukan terkait perawatan tanaman agar dapat tumbuh lebih optimal. Selain itu, kami juga berbagi mengenai alat yang sedang dikembangkan di Living Lab untuk mendukung pengelolaan Smart Green Garden.  
+  
+Terima kasih atas ilmu, saran, dan diskusi yang sangat bermanfaat.  
+  
+[#LivingLab](https://www.instagram.com/explore/tags/livinglab/) [#FTKUndikshaxDagoEngineering](https://www.instagram.com/explore/tags/ftkundikshaxdagoengineering/) [#LearningByDoing](https://www.instagram.com/explore/tags/learningbydoing/) [#Undiksha](https://www.instagram.com/explore/tags/undiksha/)
