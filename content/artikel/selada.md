@@ -2,7 +2,7 @@
 title: Presentasi Target Produk Living Lab Bersama Pihak Dago Engineering
 description: >-
   Anggota Living Lab melaksanakan pertemuan presentasi terkait target produk
-  magang.
+  mahasiswa Living Lab.
 penulis: Living Lab Team
 date: 2026-08-03
 topik:
