@@ -1,4 +1,6 @@
-nama: Sistem Cindy
-ringkasan: Prediksi Tren Kualitas Air Kolam Bioflok Ikan Nila
+nama: Prediksi Tren Kualitas Air Kolam Bioflok Ikan Nila
+ringkasan: >-
+  Dashboard sistem prediksi tren kualitas air kolam bioflok ikan nila yang
+  dikembangkan oleh Cindy Hapsari.
 tujuan: https://cindy-hapsari.vercel.app/#/home
 draft: false
