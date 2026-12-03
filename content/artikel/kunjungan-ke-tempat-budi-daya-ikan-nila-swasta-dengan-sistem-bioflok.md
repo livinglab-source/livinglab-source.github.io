@@ -8,7 +8,7 @@ date: 2026-09-18
 topik:
   - Kunjungan
 sampul: /media/6.jpeg
-draft: true
+draft: false
 ---
 Kali ini tim Living Lab mengunjungi budidaya swasta ikan nila dengan sistem bioflok di Banyuning-Penarungan, Buleleng, Bali.  
   
