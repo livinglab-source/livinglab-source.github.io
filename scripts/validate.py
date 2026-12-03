@@ -54,9 +54,14 @@ def validate_article(path):
 
 
 def validate_about(path):
-    fields, body = read_markdown(path, {"title", "description", "sampul", "alt_sampul"})
+    links = ("instagram", "facebook", "youtube", "tautan_lain")
+    fields, body = read_markdown(path, {"title", "description", "sampul", "alt_sampul", *links})
     if not fields.get("title") or not fields.get("description") or not body:
         raise ValueError("isi judul, pengantar, dan isi Tentang Kami")
+    for name in links:
+        url = fields.get(name)
+        if url is not None and url != "":
+            validate_https_url(url, name)
 
 
 def validate_https_url(url, label):

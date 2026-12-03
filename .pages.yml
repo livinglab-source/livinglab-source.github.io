@@ -4,6 +4,14 @@ media:
   extensions: [jpg, jpeg, png, webp]
   rename: safe
 
+components:
+  tautan_opsional:
+    type: string
+    description: Tempel URL lengkap untuk menampilkan ikon. Kosongkan untuk menyembunyikannya.
+    pattern:
+      regex: '^$|^https://[^/?#@\s\\]+(?:[/?#][^\s\\]*)?$'
+      message: Gunakan satu alamat https:// lengkap tanpa spasi atau kredensial.
+
 content:
   - name: artikel
     label: Kabar Terbaru
@@ -29,11 +37,8 @@ content:
       - { name: body, label: Isi kabar, type: rich-text, required: true }
       - name: dokumentasi
         label: Tautan dokumentasi
-        type: string
+        component: tautan_opsional
         description: Opsional. Tempel satu URL lengkap. Tautan Instagram otomatis memakai ikon Instagram.
-        pattern:
-          regex: '^$|^https://[^/?#@\s\\]+(?:[/?#][^\s\\]*)?$'
-          message: Gunakan satu alamat https:// lengkap tanpa spasi atau kredensial.
       - { name: draft, label: Simpan sebagai draf, type: boolean, default: true, description: Matikan ketika kabar siap diterbitkan. }
   - name: proyek
     label: Proyek
@@ -61,6 +66,10 @@ content:
       - { name: sampul, label: Foto (opsional), type: image }
       - { name: alt_sampul, label: Deskripsi foto, type: string }
       - { name: body, label: Isi halaman, type: rich-text, required: true }
+      - { name: instagram, label: Instagram, component: tautan_opsional }
+      - { name: facebook, label: Facebook, component: tautan_opsional }
+      - { name: youtube, label: YouTube, component: tautan_opsional }
+      - { name: tautan_lain, label: Tautan lain, component: tautan_opsional }
   - name: identitas
     label: Identitas situs
     type: file

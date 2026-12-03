@@ -5,7 +5,22 @@
       {{ with .Params.sampul }}
         <div class="about-photo">{{ partial "photo.html" (dict "path" . "width" 960 "sizes" "(max-width: 630px) 92vw, 42vw" "alt" ($.Params.alt_sampul | default "") "priority" true) }}</div>
       {{ end }}
-      <div class="prose">{{ .Content }}</div>
+      <div class="prose">
+        {{ .Content }}
+        {{ $links := slice
+          (dict "icon" "instagram" "label" "Instagram" "url" (.Params.instagram | default ""))
+          (dict "icon" "facebook" "label" "Facebook" "url" (.Params.facebook | default ""))
+          (dict "icon" "youtube" "label" "YouTube" "url" (.Params.youtube | default ""))
+          (dict "icon" "globe" "label" "Tautan lain" "url" (.Params.tautan_lain | default ""))
+        }}
+        {{ with where $links "url" "ne" "" }}
+          <nav class="about-links" aria-label="Tautan Living Lab">
+            {{ range . }}
+              <a href="{{ .url }}" aria-label="{{ .label }}">{{ partial "ikon-tautan.html" .icon }}</a>
+            {{ end }}
+          </nav>
+        {{ end }}
+      </div>
     </div>
   </article>
 {{ end }}
