@@ -5,7 +5,7 @@ penulis: Tim Living Lab
 date: 2026-10-23
 topik:
   - Open House
-sampul: /media/12.png
+sampul: /media/12-1.png
 draft: true
 ---
 🌱💡 Open House Living Lab 2026  
