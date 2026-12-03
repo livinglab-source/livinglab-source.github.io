@@ -6,7 +6,7 @@ date: 2026-10-23
 topik:
   - Open House
 sampul: /media/12-1.png
-draft: true
+draft: false
 ---
 🌱💡 Open House Living Lab 2026  
   
