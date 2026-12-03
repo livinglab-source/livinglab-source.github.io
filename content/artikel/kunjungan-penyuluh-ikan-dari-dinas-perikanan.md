@@ -2,7 +2,7 @@
 title: Kunjungan Penyuluh Ikan dari Dinas Perikanan
 description: Kunjungan Penyuluh Ikan dari Dinas Perikanan Buleleng.
 penulis: Tim Living Lab
-date: 2026-09-26
+date: 2026-09-25
 topik:
   - Kunjungan
 sampul: /media/8.jpeg
