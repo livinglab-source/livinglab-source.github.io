@@ -1,7 +1,7 @@
 ---
 title: "Kunjungan Bapak Kadek Lila Antara, S.Pi., M.P. "
 description: >-
-  iving Lab mendapat kunjungan dari salah satu dosen Program Studi Akuakultur
+  Living Lab mendapat kunjungan dari salah satu dosen Program Studi Akuakultur
   Undiksha, Bapak Kadek Lila Antara, S.Pi., M.P.
 penulis: Redaksi Living Lab
 date: 2026-08-24
