@@ -18,6 +18,10 @@ Saat ini, Living Lab mengelola dua unit utama sebagai pusat riset dan produksi:
 - **Smart Garden:** Unit budidaya sayuran dengan sistem hidroponik yang berfokus pada komoditas pakcoy, selada, dan cabai.
 - **Smart Fisheries:** Unit budidaya ikan nila yang menerapkan teknologi sistem bioflok untuk efisiensi lahan, air, dan pakan.
 
+![](/media/copy-img-0258-1.jpg)
+
+![](/media/copy-img-0247-1.jpg)
+
 **Program Mahasiswa** 
 
 Untuk mendukung pengembangan kompetensi dan pengalaman industri mahasiswa, kerja sama ini membuka dua skema program utama:
