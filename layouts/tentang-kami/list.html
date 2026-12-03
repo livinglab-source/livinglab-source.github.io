@@ -14,7 +14,8 @@
           (dict "icon" "globe" "label" "Tautan lain" "url" (.Params.tautan_lain | default ""))
         }}
         {{ with where $links "url" "ne" "" }}
-          <nav class="about-links" aria-label="Tautan Living Lab">
+          <nav class="about-links" aria-labelledby="temui-kami">
+            <strong id="temui-kami">Temui Kami di:</strong>
             {{ range . }}
               <a href="{{ .url }}" aria-label="{{ .label }}">{{ partial "ikon-tautan.html" .icon }}</a>
             {{ end }}
