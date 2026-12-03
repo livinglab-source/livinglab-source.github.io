@@ -39,7 +39,10 @@ def read_markdown(path, allowed):
 
 
 def validate_article(path):
-    fields, body = read_markdown(path, {"title", "description", "date", "penulis", "sampul", "alt_sampul", "topik", "draft"})
+    fields, body = read_markdown(path, {"title", "description", "date", "penulis", "sampul", "alt_sampul", "topik", "dokumentasi", "draft"})
+    url = fields.get("dokumentasi")
+    if url is not None and url != "":
+        validate_https_url(url, "tautan dokumentasi")
     if type(fields.get("draft")) is not bool:
         raise ValueError("status draf harus dipilih secara eksplisit")
     if not fields["draft"]:
@@ -56,6 +59,16 @@ def validate_about(path):
         raise ValueError("isi judul, pengantar, dan isi Tentang Kami")
 
 
+def validate_https_url(url, label):
+    if not isinstance(url, str) or re.search(r"[\x00-\x20\x7f\\\s]", url):
+        raise ValueError(f"{label} harus berupa URL tanpa spasi")
+    parts = urlsplit(url)
+    if parts.scheme != "https" or not parts.hostname or parts.username is not None:
+        raise ValueError(f"{label}: gunakan alamat HTTPS lengkap tanpa kredensial")
+    if parts.port == 0:
+        raise ValueError(f"{label}: port HTTPS tidak valid")
+
+
 def validate_project(path):
     fields = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
     if path.suffix != ".yaml" or not isinstance(fields, dict) or fields.keys() - {"nama", "ringkasan", "tujuan", "draft"}:
@@ -68,13 +81,7 @@ def validate_project(path):
                 raise ValueError(f"kolom {name} harus diisi sebelum terbit")
     url = fields.get("tujuan")
     if url:
-        if not isinstance(url, str) or re.search(r"[\x00-\x20\x7f\\\s]", url):
-            raise ValueError("tautan proyek harus berupa URL tanpa spasi")
-        parts = urlsplit(url)
-        if parts.scheme != "https" or not parts.hostname or parts.username is not None:
-            raise ValueError("gunakan alamat HTTPS lengkap tanpa kredensial")
-        if parts.port == 0:
-            raise ValueError("port HTTPS tidak valid")
+        validate_https_url(url, "tautan proyek")
 
 
 def main():

@@ -27,6 +27,13 @@ content:
       - { name: sampul, label: Foto sampul (maks. 2 MB), type: image }
       - { name: alt_sampul, label: Deskripsi foto, type: string }
       - { name: body, label: Isi kabar, type: rich-text, required: true }
+      - name: dokumentasi
+        label: Tautan dokumentasi
+        type: string
+        description: Opsional. Tempel satu URL lengkap. Tautan Instagram otomatis memakai ikon Instagram.
+        pattern:
+          regex: '^$|^https://[^/?#@\s\\]+(?:[/?#][^\s\\]*)?$'
+          message: Gunakan satu alamat https:// lengkap tanpa spasi atau kredensial.
       - { name: draft, label: Simpan sebagai draf, type: boolean, default: true, description: Matikan ketika kabar siap diterbitkan. }
   - name: proyek
     label: Proyek

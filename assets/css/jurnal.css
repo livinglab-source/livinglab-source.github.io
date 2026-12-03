@@ -116,6 +116,7 @@ h3 + .meta { margin-top: .4em; }
 .prose h2, .prose h3 { font-size: clamp(1.55rem, 2.5vw, 2.65rem); margin-top: 1.4em; }
 .prose pre, .prose table { display: block; overflow: auto; }
 .prose blockquote { margin-inline: 0; padding: 1em; background: var(--tint); }
+.documentation-link { gap: .45em; }
 .colophon { background: var(--ink); color: var(--paper); padding: 40px 0 24px; }
 .foot-name { font-size: var(--heading); }
 .foot-row { align-items: start; }
