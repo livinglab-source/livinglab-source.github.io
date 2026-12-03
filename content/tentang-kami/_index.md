@@ -6,6 +6,7 @@ description: >-
   Ganesha (Undiksha) dengan PT Dago Engineering.
 sampul: /media/copy-of-img-20260818-wa0030.jpg
 alt_sampul: "Living Lab "
+instagram: https://www.instagram.com/livinglab.official/
 ---
 **Tentang Living Lab** 
 
