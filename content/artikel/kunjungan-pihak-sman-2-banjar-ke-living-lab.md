@@ -6,7 +6,7 @@ date: 2026-11-23
 topik:
   - Kunjungan
 sampul: /media/11.jpeg
-draft: true
+draft: false
 ---
 Living Lab mendapat kunjungan dari SMAN 2 Banjar, yaitu Bu Putri dan Pak Sudi. Kami mengenalkan unit yang ada di Living Lab, termasuk produk yang sedang dikembangkan oleh mahasiswa.  
   
