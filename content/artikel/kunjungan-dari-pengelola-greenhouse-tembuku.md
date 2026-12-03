@@ -8,6 +8,7 @@ date: 2026-10-30
 topik:
   - Kunjungan
 sampul: /media/10.jpeg
+dokumentasi: https://www.instagram.com/share/H5jL2GGub
 draft: false
 ---
 Living Lab mendapat kunjungan dari Pak Agus Gunawan selaku pengelola greenhouse hidroponik selada di Tembuku, Bangli. Kami mendapat banyak insight dan saran yang bermanfaat untuk keberlangsungan hidroponik di Living Lab.  
